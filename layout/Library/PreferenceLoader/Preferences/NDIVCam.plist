@@ -1,0 +1,10 @@
+{
+	entry = {
+		cell = PSLinkCell;
+		detail = NDIVRootListController;
+		bundle = NDIVCamPrefs;
+		label = NDIVCam;
+		icon = Icon.png;
+		isController = 1;
+	};
+}

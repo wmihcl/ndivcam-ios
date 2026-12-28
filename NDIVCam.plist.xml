@@ -1,0 +1,21 @@
+{
+	Filter = {
+		Mode = "Any";
+		Executables = (
+			"mediaserverd",
+			"applecamerad",
+			"Camera",
+			"MobileSMS",
+			"FaceTime",
+			"MobileSlideShow",
+			"InCallService"
+		);
+		Bundles = (
+			"com.apple.camera",
+			"com.apple.mobileslideshow",
+			"com.apple.MobileSMS",
+			"com.apple.FaceTime",
+			"com.apple.InCallService"
+		);
+	};
+}
