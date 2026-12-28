@@ -22,9 +22,9 @@
 
 // iOS 15 compatibility: objc_claimAutoreleasedReturnValue was introduced in iOS 16.
 // The compiler emits it for ARC-returned values; on iOS 15 it is absent from libobjc.
-#import <objc/runtime.h>
 extern "C" id objc_claimAutoreleasedReturnValue(id obj) {
-    return objc_retain(obj);
+    if (!obj) return nil;
+    return (__bridge id)CFRetain((__bridge CFTypeRef)obj);
 }
 
 #include <math.h>
