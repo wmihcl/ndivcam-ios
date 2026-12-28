@@ -22,10 +22,22 @@
 
 // iOS 15 compatibility: objc_claimAutoreleasedReturnValue was introduced in iOS 16.
 // The compiler emits it for ARC-returned values; on iOS 15 it is absent from libobjc.
+// ---- iOS 15 ARC runtime shims ----
+// Newer clang emits these entry points; on iOS 15 some of them are missing
+// from libobjc.A.dylib (e.g. objc_claimAutoreleasedReturnValue, objc_release_xN).
+extern "C" void objc_release(id obj);
+extern "C" id   objc_retain(id obj);
 extern "C" id objc_claimAutoreleasedReturnValue(id obj) {
     if (!obj) return nil;
-    return (__bridge id)CFRetain((__bridge CFTypeRef)obj);
+    return objc_retain(obj);
 }
+extern "C" void objc_release_x8(id o)  { objc_release(o); }
+extern "C" void objc_release_x9(id o)  { objc_release(o); }
+extern "C" void objc_release_x19(id o) { objc_release(o); }
+extern "C" void objc_release_x20(id o) { objc_release(o); }
+extern "C" void objc_release_x21(id o) { objc_release(o); }
+extern "C" void objc_release_x22(id o) { objc_release(o); }
+extern "C" void objc_release_x23(id o) { objc_release(o); }
 
 #include <math.h>
 #include <sys/stat.h>
